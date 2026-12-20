@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahatta HR – App passwords</title>
+  <link rel="stylesheet" href="/admin/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Mahatta HR <span>App passwords</span></h1>
+    <div id="who" hidden>
+      <span id="whoName"></span>
+      <button id="logout" class="ghost">Log out</button>
+    </div>
+  </header>
+
+  <!-- Login -->
+  <main id="loginView" class="card narrow" hidden>
+    <h2>HR login</h2>
+    <p id="setupNote" class="note" hidden>No HR account exists yet. On the server PC run:<br><code>node tools\create-admin.js hr.manager</code></p>
+    <label>Username <input id="lu" autocomplete="username"></label>
+    <label>Password <input id="lp" type="password" autocomplete="current-password"></label>
+    <p id="loginErr" class="err" hidden></p>
+    <p id="loginOk" class="okmsg" hidden></p>
+    <button id="loginBtn" class="primary">Log in</button>
+    <p class="linkrow"><a href="#" id="forgotLink">Forgot username or password?</a></p>
+  </main>
+
+  <!-- Reset credentials (code is e-mailed to the fixed HR mailbox) -->
+  <main id="resetView" class="card narrow" hidden>
+    <h2>Reset HR credentials</h2>
+
+    <div id="resetStep1">
+      <p class="note">We will e-mail a one-time code to <b id="resetHint">the HR mailbox</b>. The e-mail also lists the HR usernames, in case you forgot yours.</p>
+      <p id="sendErr" class="err" hidden></p>
+      <button id="sendCode" class="primary">E-mail me a reset code</button>
+      <p class="linkrow"><a href="#" id="haveCode">I already have a code</a></p>
+    </div>
+
+    <div id="resetStep2" hidden>
+      <p id="sentNote" class="note"></p>
+      <label>Username <input id="ru" autocomplete="username"></label>
+      <label>8-digit code <input id="rc" inputmode="numeric" maxlength="8" autocomplete="one-time-code"></label>
+      <label>New password (at least 10 characters) <input id="rp" type="password" autocomplete="new-password"></label>
+      <label>Repeat new password <input id="rp2" type="password" autocomplete="new-password"></label>
+      <p id="resetErr" class="err" hidden></p>
+      <button id="resetBtn" class="primary">Change password</button>
+    </div>
+
+    <p class="linkrow"><a href="#" id="backToLogin">Back to login</a></p>
+  </main>
+
+  <!-- Main view -->
+  <main id="appView" hidden>
+    <section id="reqCard" class="card" hidden>
+      <h2>Password requests from the app</h2>
+      <p class="note">These employees tapped “Forgot password”. Set a new password for them below.</p>
+      <ul id="reqList" class="chips"></ul>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search code, name or department">
+        <select id="filter">
+          <option value="all">All employees</option>
+          <option value="missing">Without app password</option>
+          <option value="set">With app password</option>
+        </select>
+        <button id="refresh" class="ghost">Refresh from BioTime</button>
+      </div>
+      <p id="count" class="note"></p>
+      <p id="listErr" class="err" hidden></p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Code</th><th>Name</th><th>Department</th><th>App password</th><th>Phone</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Set password dialog -->
+  <dialog id="dlg">
+    <div id="dlgForm">
+      <h3 id="dlgTitle"></h3>
+      <label class="radio"><input type="radio" name="mode" value="gen" checked> Generate a random password (recommended)</label>
+      <label class="radio"><input type="radio" name="mode" value="typed"> I will type one</label>
+      <input id="dlgPw" type="text" placeholder="8+ characters, with letters and numbers" autocomplete="off" hidden>
+      <p id="dlgErr" class="err" hidden></p>
+      <div class="actions">
+        <button id="dlgCancel" class="ghost">Cancel</button>
+        <button id="dlgOk" class="primary">Set password</button>
+      </div>
+    </div>
+    <div id="dlgDone" hidden>
+      <h3>Password set</h3>
+      <p id="doneWho"></p>
+      <div class="pw"><code id="donePw"></code><button id="copyBtn" class="ghost">Copy</button></div>
+      <p class="warn">Shown only once. Give it to the employee now; it cannot be viewed again (you can only set a new one).</p>
+      <div class="actions"><button id="dlgClose" class="primary">Done</button></div>
+    </div>
+  </dialog>
+
+  <script src="/admin/app.js"></script>
+</body>
+</html>

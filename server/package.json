@@ -1,0 +1,11 @@
+{
+  "name": "mahatta-attendance-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small backend that keeps the BioTime token off the phone and verifies self-service passwords.",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test/run.js && node test/login-mode.js && node test/local-mode.js && node test/attendance-admin.js && node test/reset-email.js && node test/geofence.js && node test/days.js && node test/admin-reset.js && node test/tunnel.js && node test/robustness.js && node test/security.js"
+  },
+  "engines": { "node": ">=18" }
+}
